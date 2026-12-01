@@ -1,21 +1,37 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <base target="_top">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Jeetheish Deva | 1st Birthday Celebration</title>
+
     <style>
         * {
-            box-sizing: border-box
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
         }
 
         body {
             margin: 0;
-            background: radial-gradient(ellipse at top, #41618e, #14294f 65%);
-            font: 16px system-ui;
+            background: radial-gradient(
+                ellipse at top,
+                #41618e,
+                #14294f 65%
+            );
+            font: 16px system-ui, sans-serif;
             color: #14294f;
             padding: 24px 14px;
-            min-height: 100vh
+            min-height: 100vh;
         }
 
         .card {
@@ -25,29 +41,36 @@
             border: 2px solid #d4af37;
             border-radius: 28px;
             padding: 28px;
-            box-shadow: 0 12px 40px #0005
+            box-shadow: 0 12px 40px #0005;
         }
 
         header {
-            text-align: center
+            text-align: center;
         }
 
         h1 {
-            font-family: Georgia;
+            font-family: Georgia, serif;
             font-size: 38px;
             margin: 12px 0;
-            color: #14294f
+            color: #14294f;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-top: 24px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
         }
 
         small {
             letter-spacing: 3px;
             color: #80601e;
-            font-weight: bold
+            font-weight: bold;
         }
 
         label {
             display: block;
-            margin: 16px 0 6px
+            margin: 16px 0 6px;
         }
 
         input,
@@ -58,7 +81,14 @@
             border: 1px solid #adc8e8;
             border-radius: 12px;
             font: inherit;
-            background: white
+            background: white;
+            color: #14294f;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #d4af37;
+            outline-offset: 2px;
         }
 
         button {
@@ -66,17 +96,27 @@
             color: #fff8e7;
             margin-top: 20px;
             border: 1px solid #d4af37;
-            cursor: pointer
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #254575;
         }
 
         button:disabled {
-            opacity: .5
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .counts {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px
+            gap: 12px;
+        }
+
+        .counts > div {
+            min-width: 0;
         }
 
         .event {
@@ -85,12 +125,13 @@
             padding: 16px;
             border-radius: 16px;
             line-height: 1.7;
-            text-align: center
+            text-align: center;
         }
 
         #message {
             margin-top: 15px;
-            white-space: pre-wrap
+            white-space: pre-wrap;
+            line-height: 1.6;
         }
 
         .ornament {
@@ -98,45 +139,152 @@
             justify-content: center;
             align-items: center;
             gap: 14px;
-            margin: 0 auto 14px
+            margin: 0 auto 14px;
         }
 
         .balloon {
             width: 35px;
             height: 44px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 25%, #fff9, #adc8e8 45%, #6e91c3);
-            box-shadow: 0 3px 8px #14294f22
+            background: radial-gradient(
+                circle at 30% 25%,
+                #fff9,
+                #adc8e8 45%,
+                #6e91c3
+            );
+            box-shadow: 0 3px 8px #14294f22;
         }
 
         .balloon.gold {
-            background: radial-gradient(circle at 30% 25%, #fff6d4, #d4af37 50%, #98701e)
+            background: radial-gradient(
+                circle at 30% 25%,
+                #fff6d4,
+                #d4af37 50%,
+                #98701e
+            );
         }
 
         .crown {
             font-size: 32px;
             color: #b58b2b;
-            line-height: 1
+            line-height: 1;
         }
 
         .bear {
             font-size: 64px;
-            line-height: 1.2
+            line-height: 1.2;
         }
 
         .subtitle {
-            font-family: Georgia;
+            font-family: Georgia, serif;
             color: #80601e;
-            font-size: 21px
+            font-size: 21px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 25px 0;
+            color: #80601e;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid #e7eff9;
+            border-top-color: #d4af37;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 14px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 14px;
+            border-radius: 12px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .closed {
+            background: #fff3cd;
+            color: #856404;
+            padding: 14px;
+            border-radius: 12px;
+            margin-top: 16px;
+        }
+
+        .total {
+            background: #e7eff9;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 16px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .success-message {
+            background: #ecfdf3;
+            color: #15803d;
+            padding: 14px;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 14px;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #80601e;
+            font-family: Georgia, serif;
+            font-size: 14px;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #d4af3760;
+        }
+
+        @media (max-width: 400px) {
+            .card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .ornament {
+                gap: 8px;
+            }
+
+            .balloon {
+                width: 28px;
+                height: 36px;
+            }
         }
     </style>
 </head>
 
-
 <body>
+
     <main class="card">
+
+        <!-- Birthday invitation header -->
         <header>
-            <div class="crown">♛</div>
+
+            <div class="crown" aria-hidden="true">♛</div>
 
             <div class="ornament" aria-hidden="true">
                 <span class="balloon"></span>
@@ -149,221 +297,564 @@
             <small>YOU ARE ROYALLY INVITED</small>
 
             <h1>Jeetheish Deva</h1>
-            <p class="subtitle">1st Birthday Celebration</p>
+
+            <p class="subtitle">
+                1st Birthday Celebration
+            </p>
+
         </header>
 
+        <!-- Event information -->
         <div class="event">
+
             Saturday, 19 December 2026<br>
+
             6:30 PM – 11:00 PM<br>
+
             Maraz Banquet Hall, Brickfields<br>
+
             <strong>RSVP by 15 December 2026</strong>
+
         </div>
 
-        <? if (!guest) { ?>
+        <!-- Loading animation -->
+        <div id="loading" class="loading" role="status">
 
-        <p>
-            This invitation link is invalid.
-            Please contact the host.
-        </p>
+            <div class="spinner"></div>
 
-        <? } else { ?>
+            Loading your personalised invitation...
 
-        <h2>Dear
-            <?= guest.name ?>,
-        </h2>
+        </div>
 
-        <? if (guest.closed) { ?>
+        <!-- Invalid invitation message -->
+        <div id="error" class="error" role="alert" hidden></div>
 
-        <p>
-            RSVP is closed.
-            Please contact the host for any changes.
-        </p>
+        <!-- Guest section -->
+        <section id="guestSection" hidden>
 
-        <? } else { ?>
+            <h2>
+                Dear <span id="guestName"></span>,
+            </h2>
 
-        <p>We would love to celebrate with you!</p>
+            <p>
+                We would love to have you join us as we
+                celebrate a wonderful year of love,
+                laughter and precious memories.
+            </p>
 
-        <form id="form">
+            <!-- RSVP closed message -->
+            <div id="closedMessage" class="closed" hidden>
 
-            <input type="hidden" id="token" value="<?= guest.token ?>">
-
-            <label for="status">
-                Will you be joining us?
-            </label>
-
-            <select id="status" required>
-                <option value="">
-                    Please select
-                </option>
-
-                <option value="Attending" <?=guest.status==='Attending' ? 'selected' : '' ?>>
-                    Yes, we'll be there!
-                </option>
-
-                <option value="Declined" <?=guest.status==='Declined' ? 'selected' : '' ?>>
-                    Sorry, we can't make it
-                </option>
-            </select>
-
-            <div class="counts" id="counts">
-
-                <div>
-                    <label for="adults">Adults</label>
-                    <input id="adults" type="number" min="0" step="1" value="<?= guest.adults || 0 ?>">
-                </div>
-
-                <div>
-                    <label for="children">Children</label>
-                    <input id="children" type="number" min="0" step="1" value="<?= guest.children || 0 ?>">
-                </div>
+                RSVP is now closed.
+                Please contact the host for any changes.
 
             </div>
 
-            <p id="totalPax"></p>
+            <!-- RSVP form -->
+            <form id="form" hidden>
 
-            <button type="submit" id="submit">
-                Confirm RSVP
-            </button>
+                <label for="status">
+                    Will you be joining us?
+                </label>
 
-            <div id="message" role="status" aria-live="polite"></div>
+                <select id="status" required>
 
-        </form>
+                    <option value="">
+                        Please select
+                    </option>
 
-        <script>
-            const $ = id => document.getElementById(id);
+                    <option value="Attending">
+                        Yes, we'll be there!
+                    </option>
 
-            function updateTotal() {
-                const adults = Number($('adults').value);
-                const children = Number($('children').value);
+                    <option value="Declined">
+                        Sorry, we can't make it
+                    </option>
 
-                $('totalPax').textContent =
-                    'Total guests: ' + (adults + children);
-            }
+                </select>
 
-            function toggleCounts() {
-                const attending =
-                    $('status').value === 'Attending';
+                <!-- Guest counts -->
+                <div class="counts" id="counts" hidden>
 
-                $('counts').style.display =
-                    attending ? 'grid' : 'none';
+                    <div>
 
-                $('totalPax').style.display =
-                    attending ? 'block' : 'none';
+                        <label for="adults">Adults</label>
 
-                $('adults').disabled = !attending;
-                $('children').disabled = !attending;
+                        <input
+                            id="adults"
+                            type="number"
+                            inputmode="numeric"
+                            min="0"
+                            step="1"
+                            value="0"
+                        >
 
-                $('adults').required = attending;
-                $('children').required = attending;
+                    </div>
 
-                updateTotal();
-            }
+                    <div>
 
-            $('status').addEventListener(
-                'change', toggleCounts
-            );
+                        <label for="children">Children</label>
 
-            $('adults').addEventListener(
-                'input', updateTotal
-            );
+                        <input
+                            id="children"
+                            type="number"
+                            inputmode="numeric"
+                            min="0"
+                            step="1"
+                            value="0"
+                        >
 
-            $('children').addEventListener(
-                'input', updateTotal
-            );
+                    </div>
 
-            toggleCounts();
+                </div>
 
-            $('form').addEventListener('submit', function (e) {
-                e.preventDefault();
+                <!-- Total pax -->
+                <div id="totalPax" class="total" hidden>
+                    Total guests: 0
+                </div>
 
-                const token = $('token').value;
-                const status = $('status').value;
-                const button = $('submit');
-                const message = $('message');
+                <button type="submit" id="submit">
+                    Confirm RSVP
+                </button>
 
-                let adults = Number($('adults').value);
-                let children = Number($('children').value);
+                <!-- Submission result -->
+                <div id="message"
+                     role="status"
+                     aria-live="polite"></div>
 
-                message.textContent = '';
+            </form>
 
-                if (!status) {
-                    message.textContent =
-                        'Please select your attendance.';
-                    return;
-                }
+        </section>
 
-                if (status === 'Declined') {
-                    adults = 0;
-                    children = 0;
-                }
+        <footer class="footer">
 
-                if (status === 'Attending') {
+            With love,<br>
 
-                    if (
-                        !Number.isInteger(adults) ||
-                        !Number.isInteger(children) ||
-                        adults < 0 ||
-                        children < 0
-                    ) {
-                        message.textContent =
-                            'Please enter a valid guest count.';
-                        return;
-                    }
+            Jeetheish &amp; Family
 
-                    if (adults + children === 0) {
-                        message.textContent =
-                            'Please enter at least one guest.';
-                        return;
-                    }
-                }
-
-                button.disabled = true;
-                button.textContent = 'Submitting...';
-
-                message.style.color = '#14294F';
-                message.textContent = 'Saving your RSVP...';
-
-                google.script.run
-                    .withSuccessHandler(function () {
-
-                        button.disabled = false;
-                        button.textContent = 'Update RSVP';
-
-                        message.style.color = '#15803d';
-
-                        message.textContent =
-                            status === 'Attending'
-                                ? 'Thank you! We look forward to celebrating with you.'
-                                : 'Thank you for letting us know. You will be missed!';
-
-                    })
-                    .withFailureHandler(function (err) {
-
-                        button.disabled = false;
-                        button.textContent = 'Confirm RSVP';
-
-                        message.style.color = '#dc2626';
-
-                        message.textContent =
-                            err.message ||
-                            'Unable to save. Please try again.';
-
-                    })
-                    .submitRsvp(
-                        token,
-                        status,
-                        adults,
-                        children
-                    );
-            });
-        </script>
-
-        <? } ?>
-
-        <? } ?>
+        </footer>
 
     </main>
-</body>
 
+    <script>
+
+        // API endpoint
+        const API_URL = '/api/rsvp';
+
+        // Retrieve unique token from invitation URL
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        const token = params.get('token') || params.get('t');
+
+        const $ = id => document.getElementById(id);
+
+        let guest = null;
+        let submitting = false;
+
+        // Display error message
+        function showError(message) {
+
+            $('error').textContent = message;
+            $('error').hidden = false;
+            $('guestSection').hidden = true;
+
+        }
+
+        // Display submission message
+        function showMessage(message, success = false) {
+
+            const element = $('message');
+
+            element.textContent = message;
+
+            element.className = success
+                ? 'success-message'
+                : 'error-message';
+
+        }
+
+        // API request helper
+        async function requestAPI(url, options = {}) {
+
+            const controller = new AbortController();
+
+            const timeout = setTimeout(
+                () => controller.abort(),
+                35000
+            );
+
+            try {
+
+                const response = await fetch(url, {
+                    ...options,
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
+
+                let data;
+
+                try {
+
+                    data = await response.json();
+
+                } catch {
+
+                    throw new Error(
+                        'Unable to connect to the RSVP server.'
+                    );
+
+                }
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.message ||
+                        'Unable to process your request.'
+                    );
+
+                }
+
+                return data;
+
+            } catch (error) {
+
+                if (error.name === 'AbortError') {
+
+                    throw new Error(
+                        'Connection timed out. Please try again.'
+                    );
+
+                }
+
+                throw error;
+
+            } finally {
+
+                clearTimeout(timeout);
+
+            }
+
+        }
+
+        // Automatically retrieve guest on page load
+        async function loadGuest() {
+
+            $('loading').hidden = false;
+            $('error').hidden = true;
+            $('guestSection').hidden = true;
+
+            try {
+
+                // Validate invitation token
+                if (!token || !token.trim()) {
+
+                    throw new Error(
+                        'This invitation link is invalid. ' +
+                        'Please contact the host.'
+                    );
+
+                }
+
+                // Retrieve guest details from backend
+                const data = await requestAPI(
+                    API_URL + '?token=' +
+                    encodeURIComponent(token)
+                );
+
+                if (!data.guest || !data.guest.name) {
+
+                    throw new Error(
+                        'Invitation not found. ' +
+                        'Please contact the host.'
+                    );
+
+                }
+
+                guest = data.guest;
+
+                // Display personalised guest name
+                $('guestName').textContent = guest.name;
+
+                // Populate previous attendance
+                $('status').value =
+                    ['Attending', 'Declined'].includes(guest.status)
+                        ? guest.status
+                        : '';
+
+                $('adults').value =
+                    Number(guest.adults) || 0;
+
+                $('children').value =
+                    Number(guest.children) || 0;
+
+                // Display guest section
+                $('guestSection').hidden = false;
+
+                // Check RSVP deadline
+                if (guest.closed === true) {
+
+                    $('closedMessage').hidden = false;
+                    $('form').hidden = true;
+
+                } else {
+
+                    $('closedMessage').hidden = true;
+                    $('form').hidden = false;
+
+                    if (
+                        ['Attending', 'Declined']
+                            .includes(guest.status)
+                    ) {
+
+                        $('submit').textContent = 'Update RSVP';
+
+                    } else {
+
+                        $('submit').textContent = 'Confirm RSVP';
+
+                    }
+
+                    toggleCounts();
+
+                }
+
+            } catch (error) {
+
+                showError(error.message);
+
+            } finally {
+
+                $('loading').hidden = true;
+
+            }
+
+        }
+
+        // Calculate total guest count
+        function updateTotal() {
+
+            const adults = Number($('adults').value) || 0;
+
+            const children = Number($('children').value) || 0;
+
+            $('totalPax').textContent =
+                'Total guests: ' + (adults + children);
+
+        }
+
+        // Show or hide pax fields
+        function toggleCounts() {
+
+            const attending =
+                $('status').value === 'Attending';
+
+            $('counts').hidden = !attending;
+
+            $('totalPax').hidden = !attending;
+
+            $('adults').required = attending;
+            $('children').required = attending;
+
+            $('adults').disabled = !attending || submitting;
+            $('children').disabled = !attending || submitting;
+
+            updateTotal();
+
+        }
+
+        // Submit RSVP response
+        async function submitRSVP(event) {
+
+            event.preventDefault();
+
+            if (submitting || !guest || !token || guest.closed) {
+                return;
+            }
+
+            const status = $('status').value;
+
+            let adults = Number($('adults').value);
+
+            let children = Number($('children').value);
+
+            const button = $('submit');
+
+            const previousButtonText = button.textContent;
+
+            $('message').textContent = '';
+            $('message').className = '';
+
+            // Validate attendance status
+            if (
+                !['Attending', 'Declined'].includes(status)
+            ) {
+
+                showMessage(
+                    'Please select your attendance.'
+                );
+
+                return;
+
+            }
+
+            // Reset pax when declining
+            if (status === 'Declined') {
+
+                adults = 0;
+                children = 0;
+
+            }
+
+            // Validate guest count
+            if (
+                !Number.isSafeInteger(adults) ||
+                !Number.isSafeInteger(children) ||
+                adults < 0 ||
+                children < 0 ||
+                !Number.isSafeInteger(adults + children)
+            ) {
+
+                showMessage(
+                    'Please enter a valid guest count.'
+                );
+
+                return;
+
+            }
+
+            // At least one guest when attending
+            if (
+                status === 'Attending' &&
+                adults + children === 0
+            ) {
+
+                showMessage(
+                    'Please enter at least one guest.'
+                );
+
+                return;
+
+            }
+
+            // Prevent duplicate submissions
+            submitting = true;
+
+            button.disabled = true;
+            $('status').disabled = true;
+            $('adults').disabled = true;
+            $('children').disabled = true;
+
+            button.textContent = 'Submitting...';
+
+            $('message').textContent =
+                'Saving your RSVP...';
+
+            try {
+
+                // Send response to Vercel API
+                await requestAPI(API_URL, {
+
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        token: token,
+                        status: status,
+                        adults: adults,
+                        children: children
+                    })
+
+                });
+
+                // Update local guest information
+                guest.status = status;
+                guest.adults = adults;
+                guest.children = children;
+
+                $('adults').value = adults;
+                $('children').value = children;
+
+                // Display confirmation message
+                if (status === 'Attending') {
+
+                    showMessage(
+                        'Thank you, ' + guest.name + '!\n\n' +
+                        'Your RSVP for ' +
+                        (adults + children) +
+                        ' guest(s) has been confirmed.\n\n' +
+                        'We look forward to celebrating with you!',
+                        true
+                    );
+
+                } else {
+
+                    showMessage(
+                        'Thank you for letting us know. ' +
+                        'You will be missed!',
+                        true
+                    );
+
+                }
+
+                button.textContent = 'Update RSVP';
+
+            } catch (error) {
+
+                showMessage(error.message);
+
+                button.textContent = previousButtonText;
+
+            } finally {
+
+                submitting = false;
+
+                button.disabled = false;
+                $('status').disabled = false;
+
+                toggleCounts();
+
+            }
+
+        }
+
+        // Initialise page
+        document.addEventListener(
+            'DOMContentLoaded',
+            function () {
+
+                $('status').addEventListener(
+                    'change',
+                    toggleCounts
+                );
+
+                $('adults').addEventListener(
+                    'input',
+                    updateTotal
+                );
+
+                $('children').addEventListener(
+                    'input',
+                    updateTotal
+                );
+
+                $('form').addEventListener(
+                    'submit',
+                    submitRSVP
+                );
+
+                // Automatically load personalised invitation
+                loadGuest();
+
+            }
+        );
+
+    </script>
+
+</body>
 
 </html>

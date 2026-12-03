@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="referrer" content="no-referrer">
 
@@ -23,11 +21,9 @@
 
         body {
             margin: 0;
-            background: radial-gradient(
-                ellipse at top,
-                #41618e,
-                #14294f 65%
-            );
+            background: radial-gradient(ellipse at top,
+                    #41618e,
+                    #14294f 65%);
             font: 16px system-ui, sans-serif;
             color: #14294f;
             padding: 24px 14px;
@@ -115,7 +111,7 @@
             gap: 12px;
         }
 
-        .counts > div {
+        .counts>div {
             min-width: 0;
         }
 
@@ -146,22 +142,18 @@
             width: 35px;
             height: 44px;
             border-radius: 50%;
-            background: radial-gradient(
-                circle at 30% 25%,
-                #fff9,
-                #adc8e8 45%,
-                #6e91c3
-            );
+            background: radial-gradient(circle at 30% 25%,
+                    #fff9,
+                    #adc8e8 45%,
+                    #6e91c3);
             box-shadow: 0 3px 8px #14294f22;
         }
 
         .balloon.gold {
-            background: radial-gradient(
-                circle at 30% 25%,
-                #fff6d4,
-                #d4af37 50%,
-                #98701e
-            );
+            background: radial-gradient(circle at 30% 25%,
+                    #fff6d4,
+                    #d4af37 50%,
+                    #98701e);
         }
 
         .crown {
@@ -294,141 +286,125 @@
         <div id="error" class="error" role="alert" hidden></div>
 
         <div id="invitation" hidden>
-        <!-- Birthday invitation header -->
-        <header>
+            <!-- Birthday invitation header -->
+            <header>
 
-            <div class="crown" aria-hidden="true">♛</div>
+                <div class="crown" aria-hidden="true">♛</div>
 
-            <div class="ornament" aria-hidden="true">
-                <span class="balloon"></span>
-                <span class="balloon gold"></span>
-                <span class="bear">🧸</span>
-                <span class="balloon gold"></span>
-                <span class="balloon"></span>
-            </div>
+                <div class="ornament" aria-hidden="true">
+                    <span class="balloon"></span>
+                    <span class="balloon gold"></span>
+                    <span class="bear">🧸</span>
+                    <span class="balloon gold"></span>
+                    <span class="balloon"></span>
+                </div>
 
-            <small>YOU ARE ROYALLY INVITED TO</small>
+                <small>YOU ARE ROYALLY INVITED TO</small>
 
-            <h1 id="">Jeetheish Deva's</h1>
+                <h1 id="">Jeetheish Deva's</h1>
 
-            <p class="subtitle" id="eventTitle"></p>
+                <p class="subtitle" id="eventTitle"></p>
 
-        </header>
+            </header>
 
-        <!-- Event information -->
-        <div class="event">
+            <!-- Event information -->
+            <div class="event">
 
-            <div id="">Saturday, 19 December 2026</div>
-            <div id="">7:00 PM – 11:00 PM</div>
-            <div id="">Maraz Banquet Hall, 6th FLOOR, Dua Sentral, Jalan Tun Sambanthan, Brickfields</div>
-            <strong id="eventDeadline">RSVP by 15 December 2026</strong>
-
-        </div>
-
-        <!-- Guest section -->
-        <section id="guestSection" hidden>
-
-            <h2>
-                Dear <span id="guestName"></span>,
-            </h2>
-
-            <p>
-                We would love to have you join us as we
-                celebrate a wonderful year of love,
-                laughter and precious memories.
-            </p>
-
-            <!-- RSVP closed message -->
-            <div id="closedMessage" class="closed" hidden>
-
-                RSVP is now closed.
-                Please contact the host for any changes.
+                <div id="">Saturday, 19 December 2026</div>
+                <div id="">7:00 PM – 11:00 PM</div>
+                <div id="">Maraz Banquet Hall, 6th FLOOR, Dua Sentral, Jalan Tun Sambanthan, Brickfields</div>
+                <strong id="eventDeadline">RSVP by 15 December 2026</strong>
 
             </div>
 
-            <!-- RSVP form -->
-            <form id="form" hidden>
+            <!-- Guest section -->
+            <section id="guestSection" hidden>
 
-                <label for="status">
-                    Will you be joining us?
-                </label>
+                <h2>
+                    Dear <span id="guestName"></span>,
+                </h2>
 
-                <select id="status" required>
+                <p>
+                    We would love to have you join us as we
+                    celebrate a wonderful year of love,
+                    laughter and precious memories.
+                </p>
 
-                    <option value="">
-                        Please select
-                    </option>
+                <!-- RSVP closed message -->
+                <div id="closedMessage" class="closed" hidden>
 
-                    <option value="Attending">
-                        Yes, we'll be there!
-                    </option>
-
-                    <option value="Declined">
-                        Sorry, we can't make it
-                    </option>
-
-                </select>
-
-                <!-- Guest counts -->
-                <div class="counts" id="counts" hidden>
-
-                    <div>
-
-                        <label for="adults">Adults</label>
-
-                        <input
-                            id="adults"
-                            type="number"
-                            inputmode="numeric"
-                            min="0"
-                            step="1"
-                            value="0"
-                        >
-
-                    </div>
-
-                    <div>
-
-                        <label for="children">Children</label>
-
-                        <input
-                            id="children"
-                            type="number"
-                            inputmode="numeric"
-                            min="0"
-                            step="1"
-                            value="0"
-                        >
-
-                    </div>
+                    RSVP is now closed.
+                    Please contact the host for any changes.
 
                 </div>
 
-                <!-- Total pax -->
-                <div id="totalPax" class="total" hidden>
-                    Total guests: 0
-                </div>
+                <!-- RSVP form -->
+                <form id="form" hidden>
 
-                <button type="submit" id="submit">
-                    Confirm RSVP
-                </button>
+                    <label for="status">
+                        Will you be joining us?
+                    </label>
 
-                <!-- Submission result -->
-                <div id="message"
-                     role="status"
-                     aria-live="polite"></div>
+                    <select id="status" required>
 
-            </form>
+                        <option value="">
+                            Please select
+                        </option>
 
-        </section>
+                        <option value="Attending">
+                            Yes, we'll be there!
+                        </option>
 
-        <footer class="footer">
+                        <option value="Declined">
+                            Sorry, we can't make it
+                        </option>
 
-            With love,<br>
+                    </select>
 
-            <span id="eventFamily"></span>
+                    <!-- Guest counts -->
+                    <div class="counts" id="counts" hidden>
 
-        </footer>
+                        <div>
+
+                            <label for="adults">Adults</label>
+
+                            <input id="adults" type="number" inputmode="numeric" min="0" step="1" value="0">
+
+                        </div>
+
+                        <div>
+
+                            <label for="children">Children</label>
+
+                            <input id="children" type="number" inputmode="numeric" min="0" step="1" value="0">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Total pax -->
+                    <div id="totalPax" class="total" hidden>
+                        Total guests: 0
+                    </div>
+
+                    <button type="submit" id="submit">
+                        Confirm RSVP
+                    </button>
+
+                    <!-- Submission result -->
+                    <div id="message" role="status" aria-live="polite"></div>
+
+                </form>
+
+            </section>
+
+            <footer class="footer">
+
+                With love,<br>
+
+                <span id="eventFamily"></span>
+
+            </footer>
         </div>
 
     </main>
@@ -585,7 +561,8 @@
                 // $('eventTime').textContent = event.time;
                 // $('eventVenue').textContent = event.venue;
                 $('eventDeadline').textContent = 'RSVP by ' + event.deadline;
-                $('eventFamily').textContent = event.name.split(' ')[0] + ' & Family';
+                $('eventFamily').innerHTML =
+                    '<strong>Lavanyadeva Sivananda &amp; Dr. Theebarani Gunasagar</strong><br>&amp; Family';
 
                 // Display personalised guest name
                 $('guestName').textContent = guest.name;

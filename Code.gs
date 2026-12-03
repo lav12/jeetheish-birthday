@@ -104,7 +104,7 @@ function generateLinks() {
       s.getRange(i + 1, 3, 1, 2).setValues([[token, link]]);
       if (!rows[i][4]) s.getRange(i + 1, 5).setValue("Pending");
       const phone = String(mobile).replace(/\D/g, "").replace(/^0/, "60");
-      const msg = `Dear ${name},\n\nWe are delighted to invite you to Jeetheish Deva's 1st Birthday Celebration!\n\n${CFG.event.date}\n${CFG.event.time}\n${CFG.event.venue}\n\nKindly RSVP by ${CFG.event.deadline}:\n${link}\n\nWith love,\nJeetheish & Family`;
+      const msg = `Dear ${name},\n\nWe are delighted to invite you to Jeetheish Deva's 1st Birthday Celebration!\n\n${CFG.event.date}\n${CFG.event.time}\n${CFG.event.venue}\n\nKindly RSVP by ${CFG.event.deadline}:\n${link}\n\nWith love,\n Deva & Dr. Theeba`;
       s.getRange(i + 1, 10).setValue(
         phone
           ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg)

@@ -10,7 +10,7 @@
 
     <meta name="referrer" content="no-referrer">
 
-    <title>Jeetheish Deva | 1st Birthday Celebration</title>
+    <title>Private Invitation</title>
 
     <style>
         * {
@@ -281,6 +281,19 @@
 
     <main class="card">
 
+        <!-- Loading animation -->
+        <div id="loading" class="loading" role="status">
+
+            <div class="spinner"></div>
+
+            Loading your personalised invitation...
+
+        </div>
+
+        <!-- Invalid invitation message -->
+        <div id="error" class="error" role="alert" hidden></div>
+
+        <div id="invitation" hidden>
         <!-- Birthday invitation header -->
         <header>
 
@@ -296,38 +309,21 @@
 
             <small>YOU ARE ROYALLY INVITED</small>
 
-            <h1>Jeetheish Deva</h1>
+            <h1 id="eventName"></h1>
 
-            <p class="subtitle">
-                1st Birthday Celebration
-            </p>
+            <p class="subtitle" id="eventTitle"></p>
 
         </header>
 
         <!-- Event information -->
         <div class="event">
 
-            Saturday, 19 December 2026<br>
-
-            6:30 PM – 11:00 PM<br>
-
-            Maraz Banquet Hall, Brickfields<br>
-
-            <strong>RSVP by 15 December 2026</strong>
+            <div id="eventDate"></div>
+            <div id="eventTime"></div>
+            <div id="eventVenue"></div>
+            <strong id="eventDeadline"></strong>
 
         </div>
-
-        <!-- Loading animation -->
-        <div id="loading" class="loading" role="status">
-
-            <div class="spinner"></div>
-
-            Loading your personalised invitation...
-
-        </div>
-
-        <!-- Invalid invitation message -->
-        <div id="error" class="error" role="alert" hidden></div>
 
         <!-- Guest section -->
         <section id="guestSection" hidden>
@@ -430,9 +426,10 @@
 
             With love,<br>
 
-            Jeetheish &amp; Family
+            <span id="eventFamily"></span>
 
         </footer>
+        </div>
 
     </main>
 
@@ -457,8 +454,10 @@
         function showError(message) {
 
             $('error').textContent = message;
+            guest = null;
             $('error').hidden = false;
             $('guestSection').hidden = true;
+            $('invitation').hidden = true;
 
         }
 
@@ -544,6 +543,7 @@
             $('loading').hidden = false;
             $('error').hidden = true;
             $('guestSection').hidden = true;
+            $('invitation').hidden = true;
 
             try {
 
@@ -572,7 +572,20 @@
 
                 }
 
+                const event = data.guest.event;
+                if (!event || !['name', 'title', 'date', 'time', 'venue', 'deadline'].every(
+                    key => typeof event[key] === 'string' && event[key].trim()
+                )) {
+                    throw new Error('Invitation details unavailable. Please contact the host.');
+                }
                 guest = data.guest;
+                $('eventName').textContent = event.name;
+                $('eventTitle').textContent = event.title;
+                $('eventDate').textContent = event.date;
+                $('eventTime').textContent = event.time;
+                $('eventVenue').textContent = event.venue;
+                $('eventDeadline').textContent = 'RSVP by ' + event.deadline;
+                $('eventFamily').textContent = event.name.split(' ')[0] + ' & Family';
 
                 // Display personalised guest name
                 $('guestName').textContent = guest.name;
@@ -619,6 +632,8 @@
                     toggleCounts();
 
                 }
+
+                $('invitation').hidden = false;
 
             } catch (error) {
 

@@ -266,6 +266,47 @@
                 height: 36px;
             }
         }
+
+        .venue-location {
+            margin: 30px 0;
+            padding: 20px;
+            text-align: center;
+            background: #10254b;
+            border: 1px solid #d4af37;
+            border-radius: 16px;
+            color: #fff;
+        }
+
+        .venue-location h2 {
+            color: #d4af37;
+            margin-bottom: 12px;
+        }
+
+        .venue-location p {
+            margin-bottom: 20px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .navigation-buttons a {
+            flex: 1;
+            padding: 14px 8px;
+            background: #d4af37;
+            color: #10254b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: 0.2s ease;
+        }
+
+        .navigation-buttons a:hover {
+            background: #f1d77a;
+        }
     </style>
 </head>
 
@@ -316,6 +357,26 @@
                 <strong id="eventDeadline">RSVP by 15 December 2026</strong>
 
             </div>
+
+            <section class="venue-location">
+                <h2>Location & Directions</h2>
+
+                <p id="mapVenueName"></p>
+
+                <iframe id="venueMap" title="Event Location" width="100%" height="250"
+                    style="border:0; border-radius:12px;" loading="lazy" referrerpolicy="no-referrer" allowfullscreen>
+                </iframe>
+
+                <div class="navigation-buttons">
+                    <a id="googleMapsBtn" target="_blank" rel="noopener noreferrer">
+                        📍 Google Maps
+                    </a>
+
+                    <a id="wazeBtn" target="_blank" rel="noopener noreferrer">
+                        Navigate with Waze
+                    </a>
+                </div>
+            </section>
 
             <!-- Guest section -->
             <section id="guestSection" hidden>
@@ -562,7 +623,7 @@
                 // $('eventVenue').textContent = event.venue;
                 $('eventDeadline').textContent = 'RSVP by ' + event.deadline;
                 $('eventFamily').innerHTML =
-                    '<strong>Lavanyadeva Sivananda &amp; Dr. Theebarani Gunasagar</strong><br>&amp; Family';
+                    '<strong>Lavanyadeva Sivananda &amp; Dr. Theebarani Gunasagar</strong>';
 
                 // Display personalised guest name
                 $('guestName').textContent = guest.name;
@@ -844,6 +905,21 @@
 
             }
         );
+
+        const location = event.mapLocation;
+        const query = encodeURIComponent(location);
+
+        document.getElementById('mapVenueName')
+            .textContent = location;
+
+        document.getElementById('venueMap').src =
+            `https://maps.google.com/maps?q=${query}&z=16&output=embed`;
+
+        document.getElementById('googleMapsBtn').href =
+            `https://www.google.com/maps/search/?api=1&query=${query}`;
+
+        document.getElementById('wazeBtn').href =
+            `https://www.waze.com/ul?q=${query}&navigate=yes`;
 
     </script>
 

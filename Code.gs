@@ -104,7 +104,7 @@ function generateLinks() {
       s.getRange(i + 1, 3, 1, 2).setValues([[token, link]]);
       if (!rows[i][4]) s.getRange(i + 1, 5).setValue("Pending");
       const phone = String(mobile).replace(/\D/g, "").replace(/^0/, "60");
-      const msg = `Dear ${name},\n\nWe are delighted to invite you to Jeetheish Deva's 1st Birthday Celebration!\n\n${CFG.event.date}\n${CFG.event.time}\n${CFG.event.venue}\n\nKindly RSVP by ${CFG.event.deadline}:\n${link}\n\nWith love,\n Deva & Dr. Theeba`;
+      const msg = `Dear ${name},\n\nWe are delighted to invite you to Jeetheish Deva's 1st Birthday Celebration!\n\n${CFG.event.date}\n${CFG.event.time}\n${CFG.event.venue}\n\nKindly RSVP by ${CFG.event.deadline}:\n${link}\n\nWith love,\nJeetheish & Family`;
       s.getRange(i + 1, 10).setValue(
         phone
           ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg)
@@ -239,3 +239,116 @@ function testConnection() {
     }),
   );
 }
+
+
+function onEdit(e) {
+
+  if (!e || !e.range) return;
+
+  const sheet = e.range.getSheet();
+
+  // Only monitor the Guests sheet
+  if (sheet.getName() !== 'Guests') return;
+
+  // Only monitor columns A and B
+  if (e.range.getColumn() > 2) return;
+
+  const startRow = Math.max(2, e.range.getRow());
+  const endRow = e.range.getLastRow();
+
+  if (endRow < 2) return;
+
+  const lock = LockService.getScriptLock();
+
+  lock.waitLock(10000);
+
+  try {
+
+    for (let row = startRow; row <= endRow; row++) {
+
+      const data = sheet
+        .getRange(row, 1, 1, 10)
+        .getValues()[0];
+
+      const name = String(data[0]).trim();
+      const mobile = String(data[1]).trim();
+
+      // Wait until both fields are entered
+      if (!name || !mobile) continue;
+
+      let phone = mobile.replace(/\D/g, '');
+
+      // Convert Malaysian local number to 60 format
+      if (phone.startsWith('0')) {
+        phone = '60' + phone.substring(1);
+      }
+
+      if (!/^60\d{8,10}$/.test(phone)) {
+        continue;
+      }
+
+      // Preserve existing token
+      const token = data[2] ||
+        Utilities.getUuid().replace(/-/g, '');
+
+      const link =
+        'https://jeetheish-birthday.vercel.app/?token=' +
+        encodeURIComponent(token);
+
+      // Preserve existing RSVP information
+      const status = data[4] || 'Pending';
+
+      const adults = Number(data[5]) || 0;
+      const children = Number(data[6]) || 0;
+
+      const total = adults + children;
+
+      const updated = data[8] || '';
+
+      // Personalised WhatsApp invitation
+      const message =
+        `Dear ${name},\n\n` +
+        `We are delighted to invite you to Jeetheish Deva's 1st Birthday Celebration!\n\n` +
+        `Please view your personalised invitation and RSVP using the link below:\n` +
+        `${link}\n` +
+        `Kindly RSVP by 15 December 2026.\n\n` +
+        `With love,\n` +
+        `Lavanyadeva Sivananda & Dr. Theebarani Gunasagar`;
+
+      const whatsapp =
+        'https://wa.me/' + phone +
+        '?text=' + encodeURIComponent(message);
+
+      // Save formatted mobile number
+      sheet.getRange(row, 2)
+        .setNumberFormat('@')
+        .setValue(phone);
+
+      // Save token as text
+      sheet.getRange(row, 3)
+        .setNumberFormat('@');
+
+      // Populate columns C to J
+      sheet.getRange(row, 3, 1, 8)
+        .setValues([[
+          token,
+          link,
+          status,
+          adults,
+          children,
+          total,
+          updated,
+          whatsapp
+        ]]);
+
+    }
+
+    SpreadsheetApp.flush();
+
+  } finally {
+
+    lock.releaseLock();
+
+  }
+}
+

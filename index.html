@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="referrer" content="no-referrer">
 
@@ -23,11 +21,9 @@
 
         body {
             margin: 0;
-            background: radial-gradient(
-                ellipse at top,
-                #41618e,
-                #14294f 65%
-            );
+            background: radial-gradient(ellipse at top,
+                    #41618e,
+                    #14294f 65%);
             font: 16px system-ui, sans-serif;
             color: #14294f;
             padding: 24px 14px;
@@ -115,7 +111,7 @@
             gap: 12px;
         }
 
-        .counts > div {
+        .counts>div {
             min-width: 0;
         }
 
@@ -146,22 +142,18 @@
             width: 35px;
             height: 44px;
             border-radius: 50%;
-            background: radial-gradient(
-                circle at 30% 25%,
-                #fff9,
-                #adc8e8 45%,
-                #6e91c3
-            );
+            background: radial-gradient(circle at 30% 25%,
+                    #fff9,
+                    #adc8e8 45%,
+                    #6e91c3);
             box-shadow: 0 3px 8px #14294f22;
         }
 
         .balloon.gold {
-            background: radial-gradient(
-                circle at 30% 25%,
-                #fff6d4,
-                #d4af37 50%,
-                #98701e
-            );
+            background: radial-gradient(circle at 30% 25%,
+                    #fff6d4,
+                    #d4af37 50%,
+                    #98701e);
         }
 
         .crown {
@@ -284,12 +276,46 @@
             border-radius: 16px;
             color: #fff;
         }
-        .venue-location h2 { color: #d4af37; margin: 0 0 12px; }
-        .venue-location p { margin: 0 0 16px; color: #fff; }
-        .venue-location iframe { display: block; width: 100%; height: 250px; border: 0; border-radius: 12px; }
-        .navigation-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-        .navigation-buttons a { flex: 1 1 120px; padding: 12px 8px; background: #d4af37; color: #10254b; text-decoration: none; font-size: 14px; font-weight: 600; border-radius: 8px; }
-        .navigation-buttons a:hover { background: #f1d77a; }
+
+        .venue-location h2 {
+            color: #d4af37;
+            margin: 0 0 12px;
+        }
+
+        .venue-location p {
+            margin: 0 0 16px;
+            color: #fff;
+        }
+
+        .venue-location iframe {
+            display: block;
+            width: 100%;
+            height: 250px;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .navigation-buttons a {
+            flex: 1 1 120px;
+            padding: 12px 8px;
+            background: #d4af37;
+            color: #10254b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .navigation-buttons a:hover {
+            background: #f1d77a;
+        }
     </style>
 </head>
 
@@ -310,153 +336,137 @@
         <div id="error" class="error" role="alert" hidden></div>
 
         <div id="invitation" hidden>
-        <!-- Birthday invitation header -->
-        <header>
+            <!-- Birthday invitation header -->
+            <header>
 
-            <div class="crown" aria-hidden="true">♛</div>
+                <div class="crown" aria-hidden="true">♛</div>
 
-            <div class="ornament" aria-hidden="true">
-                <span class="balloon"></span>
-                <span class="balloon gold"></span>
-                <span class="bear">🧸</span>
-                <span class="balloon gold"></span>
-                <span class="balloon"></span>
-            </div>
+                <div class="ornament" aria-hidden="true">
+                    <span class="balloon"></span>
+                    <span class="balloon gold"></span>
+                    <span class="bear">🧸</span>
+                    <span class="balloon gold"></span>
+                    <span class="balloon"></span>
+                </div>
 
-            <small>YOU ARE ROYALLY INVITED</small>
+                <small>YOU ARE ROYALLY INVITED</small>
 
-            <h1 id="eventName"></h1>
+                <h1 id="eventName"></h1>
 
-            <p class="subtitle" id="eventTitle"></p>
+                <p class="subtitle" id="eventTitle"></p>
 
-        </header>
+            </header>
 
-        <!-- Event information -->
-        <div class="event">
+            <!-- Event information -->
+            <div class="event">
 
-            <div id="eventDate"></div>
-            <div id="eventTime"></div>
-            <div id="eventVenue"></div>
-            <strong id="eventDeadline"></strong>
-
-        </div>
-
-        <!-- Location and directions: populated only after token validation -->
-        <section class="venue-location" id="venueLocation" hidden>
-            <h2>Location &amp; Directions</h2>
-            <p id="mapVenueName"></p>
-            <iframe id="venueMap" title="Event location map" loading="lazy"
-                    referrerpolicy="no-referrer" allowfullscreen></iframe>
-            <div class="navigation-buttons">
-                <a id="googleMapsBtn" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
-                <a id="wazeBtn" target="_blank" rel="noopener noreferrer">Navigate with Waze</a>
-            </div>
-        </section>
-
-        <!-- Guest section -->
-        <section id="guestSection" hidden>
-
-            <h2>
-                Dear <span id="guestName"></span>,
-            </h2>
-
-            <p>
-                We would love to have you join us as we
-                celebrate a wonderful year of love,
-                laughter and precious memories.
-            </p>
-
-            <!-- RSVP closed message -->
-            <div id="closedMessage" class="closed" hidden>
-
-                RSVP is now closed.
-                Please contact the host for any changes.
+                <div id="eventDate"></div>
+                <div id="eventTime"></div>
+                <div id="eventVenue"></div>
+                <strong id="eventDeadline"></strong>
 
             </div>
 
-            <!-- RSVP form -->
-            <form id="form" hidden>
+            <!-- Location and directions: populated only after token validation -->
+            <section class="venue-location" id="venueLocation" hidden>
+                <h2>Location &amp; Directions</h2>
+                <p id="mapVenueName"></p>
+                <iframe id="venueMap" title="Event location map" loading="lazy" referrerpolicy="no-referrer"
+                    allowfullscreen></iframe>
+                <div class="navigation-buttons">
+                    <a id="googleMapsBtn" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+                    <a id="wazeBtn" target="_blank" rel="noopener noreferrer">Navigate with Waze</a>
+                </div>
+            </section>
 
-                <label for="status">
-                    Will you be joining us?
-                </label>
+            <!-- Guest section -->
+            <section id="guestSection" hidden>
 
-                <select id="status" required>
+                <h2>
+                    Dear <span id="guestName"></span>,
+                </h2>
 
-                    <option value="">
-                        Please select
-                    </option>
+                <p>
+                    We would love to have you join us as we
+                    celebrate a wonderful year of love,
+                    laughter and precious memories.
+                </p>
 
-                    <option value="Attending">
-                        Yes, we'll be there!
-                    </option>
+                <!-- RSVP closed message -->
+                <div id="closedMessage" class="closed" hidden>
 
-                    <option value="Declined">
-                        Sorry, we can't make it
-                    </option>
-
-                </select>
-
-                <!-- Guest counts -->
-                <div class="counts" id="counts" hidden>
-
-                    <div>
-
-                        <label for="adults">Adults</label>
-
-                        <input
-                            id="adults"
-                            type="number"
-                            inputmode="numeric"
-                            min="0"
-                            step="1"
-                            value="0"
-                        >
-
-                    </div>
-
-                    <div>
-
-                        <label for="children">Children</label>
-
-                        <input
-                            id="children"
-                            type="number"
-                            inputmode="numeric"
-                            min="0"
-                            step="1"
-                            value="0"
-                        >
-
-                    </div>
+                    RSVP is now closed.
+                    Please contact the host for any changes.
 
                 </div>
 
-                <!-- Total pax -->
-                <div id="totalPax" class="total" hidden>
-                    Total guests: 0
-                </div>
+                <!-- RSVP form -->
+                <form id="form" hidden>
 
-                <button type="submit" id="submit">
-                    Confirm RSVP
-                </button>
+                    <label for="status">
+                        Will you be joining us?
+                    </label>
 
-                <!-- Submission result -->
-                <div id="message"
-                     role="status"
-                     aria-live="polite"></div>
+                    <select id="status" required>
 
-            </form>
+                        <option value="">
+                            Please select
+                        </option>
 
-        </section>
+                        <option value="Attending">
+                            Yes, we'll be there!
+                        </option>
 
-        <footer class="footer">
+                        <option value="Declined">
+                            Sorry, we can't make it
+                        </option>
 
-            With love,<br>
+                    </select>
 
-            <span id="">Lavanyadeva & Dr. Theeba</span>
+                    <!-- Guest counts -->
+                    <div class="counts" id="counts" hidden>
 
-        </footer>
+                        <div>
+
+                            <label for="adults">Adults</label>
+
+                            <input id="adults" type="number" inputmode="numeric" min="0" step="1" value="0">
+
+                        </div>
+
+                        <div>
+
+                            <label for="children">Children</label>
+
+                            <input id="children" type="number" inputmode="numeric" min="0" step="1" value="0">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Total pax -->
+                    <div id="totalPax" class="total" hidden>
+                        Total guests: 0
+                    </div>
+
+                    <button type="submit" id="submit">
+                        Confirm RSVP
+                    </button>
+
+                    <!-- Submission result -->
+                    <div id="message" role="status" aria-live="polite"></div>
+
+                </form>
+
+            </section>
+
+            <footer class="footer">
+
+                With love,<br>
+
+                <span id="">Lavanyadeva & Dr. Theeba</span>
+
+            </footer>
         </div>
 
     </main>
@@ -473,7 +483,15 @@
 
         const token = params.get('token') || params.get('t');
 
-        const $ = id => document.getElementById(id);
+        const $ = id => {
+            const element = document.getElementById(id);
+
+            if (!element) {
+                throw new Error(`Missing HTML element: #${id}`);
+            }
+
+            return element;
+        };
 
         let guest = null;
         let submitting = false;

@@ -9,7 +9,7 @@ const CFG = {
     time: '6:30 PM – 11:00 PM',
     venue: 'Maraz Banquet Hall, Brickfields',
     deadline: '15 December 2026',
-    family: 'Lavanyadeva Sivananda & Dr. Theebarani Gunasagar & Family',
+    family: 'Lavanyadeva Sivananda & Dr. Theebarani Gunasagar',
     mapLocation: 'Maraz Banquet Hall, Brickfields, Kuala Lumpur, Malaysia'
   }
 };

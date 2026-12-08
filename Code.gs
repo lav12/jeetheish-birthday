@@ -6,7 +6,7 @@ const CFG = {
     name: 'Jeetheish Deva',
     title: '1st Birthday Celebration',
     date: 'Saturday, 19 December 2026',
-    time: '6:30 PM – 11:00 PM',
+    time: '7:01 PM – 11:00 PM',
     venue: 'Maraz Banquet Hall, Brickfields',
     deadline: '15 December 2026',
     family: 'Lavanyadeva Sivananda & Dr. Theebarani Gunasagar',

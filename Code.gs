@@ -1,5 +1,5 @@
 const CFG = {
-  deadline: '2026-12-15',
+  deadline: '2026-12-19',
   tz: 'Asia/Kuala_Lumpur',
   website: 'https://jeetheish-birthday.vercel.app/',
   event: {
@@ -8,7 +8,7 @@ const CFG = {
     date: 'Saturday, 19 December 2026',
     time: '7:01 PM – 11:00 PM',
     venue: 'Maraz Banquet Hall, Brickfields',
-    deadline: '15 December 2026',
+    deadline: '19 December 2026',
     family: 'Lavanyadeva Sivananda & Dr. Theebarani Gunasagar',
     mapLocation: 'Maraz Banquet Hall, Brickfields, Kuala Lumpur, Malaysia'
   }
